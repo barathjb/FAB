@@ -1,0 +1,6 @@
+{
+  "name": "Notification Toggle Button",
+  "description": "An interactive Android-style floating action button (FAB) that toggles notification states with rich Material Design animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
