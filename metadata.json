@@ -1,6 +1,6 @@
 {
-  "name": "Notification Toggle Button",
-  "description": "An interactive Android-style floating action button (FAB) that toggles notification states with rich Material Design animations.",
+  "name": "Notification & App Cleardown FAB",
+  "description": "Interactive simulation of a minimal, translucent Android Floating Action Button (FAB) with an X icon to dismiss notification feeds and kill running background processes.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
