@@ -38,7 +38,7 @@ export default function App() {
 
           {/* Description */}
           <p className="text-neutral-400 text-sm md:text-base leading-relaxed">
-            This interactive simulator showcases a native Android-style Floating Action Button (FAB) designed to clear all running background apps and turn off all incoming notification alerts instantly.
+            This interactive simulator showcases a native Android-style Floating Action Button (FAB) designed to toggle system notification status between on (Ring) and off (Do Not Disturb).
           </p>
 
           {/* Interactive Guide Specs Card */}
@@ -52,14 +52,14 @@ export default function App() {
               <div className="flex gap-2.5 items-start">
                 <div className="w-5 h-5 rounded-md bg-neutral-800 border border-neutral-700/50 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-neutral-200">The Power FAB:</strong> Tap the translucent circle FAB in the bottom-right corner of the phone. It immediately swipes all background apps out of RAM and shuts off notifications.
+                  <strong className="text-neutral-200">The FAB Toggle:</strong> Tap the button down in the bottom-right corner of the mobile layout to dynamically transition notification profiles.
                 </p>
               </div>
               
               <div className="flex gap-2.5 items-start">
                 <div className="w-5 h-5 rounded-md bg-neutral-800 border border-neutral-700/50 shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-neutral-200">Cycle testing:</strong> Restore background apps or toggle the notifications back <strong className="text-indigo-400">ON</strong> using the dashboard buttons to trigger more simulated messages.
+                  <strong className="text-neutral-200">Simulate Actions:</strong> Use the "Simulate Message Action" trigger to send mock alerts. When notifications are enabled, watch them arrive from the top; when disabled, observe how they get silently logged as suppressed.
                 </p>
               </div>
 

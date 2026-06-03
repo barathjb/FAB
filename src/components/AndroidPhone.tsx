@@ -169,34 +169,39 @@ export function AndroidPhone() {
     }
   };
 
-  const clearMemoryAndSilence = () => {
-    // Explicitly set notifications off (silenced)
-    setNotificationStatus("off");
+  const toggleNotifications = () => {
+    const nextStatus = notificationStatus === "on" ? "off" : "on";
+    setNotificationStatus(nextStatus);
     
-    if (activeBanner) {
+    // Play modes sound
+    playNotificationSound(nextStatus === "on" ? "toggle-on" : "toggle-off");
+    
+    if (nextStatus === "off" && activeBanner) {
       setActiveBanner(null);
     }
 
-    const wasRunning = runningApps.length > 0;
-    const closedCount = runningApps.length;
-    const totalFreedRam = runningApps.reduce((acc, app) => acc + parseInt(app.ram), 0);
+    // Trigger Android-style "Close All Running Apps" task clearance
+    if (runningApps.length > 0) {
+      const closedCount = runningApps.length;
+      const totalFreedRam = runningApps.reduce((acc, app) => acc + parseInt(app.ram), 0);
+      
+      // Clear memory list
+      setRunningApps([]);
+      
+      // Sweep sound
+      playNotificationSound("clear-apps");
 
-    // Clear memory lists instantly
-    setRunningApps([]);
-
-    // Always play the high-tech memory clearance clean sound
-    playNotificationSound("clear-apps");
-
-    if (wasRunning) {
-      setToastMessage(`Muted alerts & swiped ${closedCount} apps. Freed ${totalFreedRam}MB RAM!`);
+      // Custom toast notice
+      setToastMessage(`Swiped ${closedCount} apps out of RAM. Freed ${totalFreedRam}MB!`);
+      setTimeout(() => {
+        setToastMessage(null);
+      }, 3500);
     } else {
-      setToastMessage("Muted alerts. Background tasks are already optimized.");
+      setToastMessage("All background tasks are already optimized.");
+      setTimeout(() => {
+        setToastMessage(null);
+      }, 2000);
     }
-
-    // Dismiss toast
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 3500);
   };
 
   // Restore simulated apps
@@ -358,28 +363,9 @@ export function AndroidPhone() {
 
             <p className="text-xs text-neutral-400 mt-3 leading-relaxed">
               {notificationStatus === "on"
-                ? "Banners slide down from the notification drawer, accompanied by system audio."
-                : "Alerts are silently filtered. Use the manual switch below to restore tone."}
+                ? "Banners slide down from the notification drawer, accompanied by haptic sounds."
+                : "Incoming alerts are silently filtered. Tap the floating action button at the bottom-right to toggle on."}
             </p>
-
-            {notificationStatus === "off" && (
-              <button
-                onClick={() => {
-                  setNotificationStatus("on");
-                  playNotificationSound("toggle-on");
-                  setToastMessage("Notification ringtone restored successfully!");
-                  setTimeout(() => setToastMessage(null), 2500);
-                }}
-                className={`mt-4 w-full py-2.5 text-2xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-                  isDarkMode 
-                    ? "bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 border border-indigo-500/20" 
-                    : "bg-indigo-600 text-white hover:bg-indigo-700 shadow-md"
-                }`}
-              >
-                <Bell className="w-3.5 h-3.5" />
-                Turn Notifications ON
-              </button>
-            )}
 
             {/* Simulated Live Block Counter */}
             {notificationStatus === "off" && blockedCount > 0 && (
@@ -564,7 +550,7 @@ export function AndroidPhone() {
       <div className="absolute bottom-6 right-6 z-40">
         <FloatingButton
           status={notificationStatus}
-          onToggle={clearMemoryAndSilence}
+          onToggle={toggleNotifications}
         />
       </div>
 
